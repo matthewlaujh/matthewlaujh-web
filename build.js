@@ -612,7 +612,7 @@ ${d.body.map(sec).join('\n')}
 /* ------------------------------------------------------------------ build */
 rmrf(OUT);
 fs.mkdirSync(OUT, { recursive: true });
-for (const dir of ['css', 'js', 'fonts', 'img', 'icons']) {
+for (const dir of ['css', 'js', 'fonts', 'img', 'icons', 'external']) {
 	if (fs.existsSync(path.join(SRC, dir))) copyDir(path.join(SRC, dir), path.join(OUT, dir));
 }
 fs.copyFileSync(path.join(SRC, 'favicon.ico'), path.join(OUT, 'favicon.ico'));
