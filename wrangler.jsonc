@@ -6,6 +6,8 @@
 	// the matthewlaujh Cloudflare account, so a deploy can only land there
 	"account_id": "00c243c02fdc1b279b551b198ac5f442",
 	"compatibility_date": "2026-10-01",
+	// a small Worker for /api/* only (the contact form); everything else is static
+	"main": "worker/index.js",
 	// the live domain: Cloudflare creates the DNS records for these when the worker deploys
 	"routes": [
 		{ "pattern": "matthewlaujh.com", "custom_domain": true },
@@ -13,7 +15,18 @@
 	],
 	"assets": {
 		"directory": "./public",
+		"binding": "ASSETS",
+		"run_worker_first": ["/api/*"],
 		"not_found_handling": "404-page",
 		"html_handling": "auto-trailing-slash"
-	}
+	},
+	// contact form (worker/contact.js): Cloudflare Email Sending, matthewlaujh.com onboarded. The recipient is the
+	// secret CONTACT_TO, set in the dashboard so the address stays out of this public repo; the account can only
+	// send to its verified destination addresses.
+	// Secrets (dashboard, never here): CONTACT_TO; optional TURNSTILE_SECRET.
+	"vars": {
+		"CONTACT_FROM": "website@matthewlaujh.com",
+		"CONTACT_NAME": "matthewlaujh.com"
+	},
+	"send_email": [{ "name": "EMAIL" }]
 }
