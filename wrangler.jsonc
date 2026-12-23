@@ -1,9 +1,10 @@
 {
-	// Cloudflare Workers static assets. The Workers build (dashboard git integration
-	// or `npm run deploy`) reads this file: `public/404.html` is served for unknown
+	// Cloudflare Workers static assets. Workers Builds (on every push to main) reads this file: `public/404.html` is served for unknown
 	// URLs, and `_redirects` / `_headers` in public/ are honoured.
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "matthewlaujh-web",
+	// the matthewlaujh Cloudflare account, so a deploy can only land there
+	"account_id": "00c243c02fdc1b279b551b198ac5f442",
 	"compatibility_date": "2026-10-01",
 	// the live domain: Cloudflare creates the DNS records for these when the worker deploys
 	"routes": [

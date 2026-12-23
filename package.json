@@ -2,10 +2,14 @@
   "name": "matthewlaujh-com",
   "private": true,
   "version": "3.0.0",
-  "description": "matthewlaujh.com — static build for Cloudflare Pages",
+  "description": "matthewlaujh.com — static site on Cloudflare Workers (static assets)",
   "scripts": {
     "build": "node build.js",
     "serve": "node scripts/serve.js",
-    "deploy": "node build.js && npx wrangler deploy"
+    "deploy": "node build.js && wrangler deploy",
+    "deploy:ci": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.152.0"
   }
 }
