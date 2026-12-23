@@ -1,7 +1,9 @@
 # matthewlaujh-web — notes for Claude
 
 Matthew's personal site, matthewlaujh.com: `build.js` turns the page data in `src/` into static HTML in `public/`,
-served as Workers static assets (no Worker code). See the README for the pages, images and local preview.
+served as Workers static assets. A small Worker (`worker/`) runs for `/api/*` only: today just the contact form
+endpoint, `POST /api/contact` (Cloudflare Email Sending; recipient in the `CONTACT_TO` secret, set in the dashboard).
+See the README for the pages, images and local preview.
 **This repository is public.** Nothing private goes here.
 
 ## Shipping (the same in every repo)
